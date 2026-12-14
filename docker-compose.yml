@@ -1,0 +1,2 @@
+docker build -t stocktracker-web .
+docker run -p 4200:80 stocktracker-web

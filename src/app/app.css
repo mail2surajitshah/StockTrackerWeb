@@ -1,3 +1,47 @@
-nav { display: flex; gap: 8px; margin-bottom: 20px; }
-nav a { padding: 6px 14px; border: 1px solid #c7ccd1; border-radius: 4px; text-decoration: none; color: #333; }
-nav a.active { background: #1f6feb; border-color: #1f6feb; color: #fff; }
+:host {
+  display: block;
+}
+
+.container {
+  max-width: 960px;
+  margin: 0 auto;
+  padding: 24px 16px 48px;
+}
+
+.app-header {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px 24px;
+  margin-bottom: 24px;
+}
+
+.app-header h1 {
+  font-size: 1.6rem;
+  font-weight: 600;
+}
+
+nav {
+  display: flex;
+  gap: 8px;
+}
+
+nav a {
+  padding: 7px 16px;
+  border: 1px solid #c7ccd1;
+  border-radius: 6px;
+  background: #fff;
+  color: #333;
+  text-decoration: none;
+}
+
+nav a:hover {
+  background: #f1f3f5;
+}
+
+nav a.active {
+  background: #1f6feb;
+  border-color: #1f6feb;
+  color: #fff;
+}

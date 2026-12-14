@@ -1,0 +1,86 @@
+<section class="card">
+  <h2>Search stocks</h2>
+  <input
+    #q
+    type="search"
+    class="search"
+    placeholder="Search by symbol or company name…"
+    [value]="query()"
+    (input)="query.set(q.value)"
+  />
+
+  @if (catalogLoading()) {
+    <p class="hint">Loading stocks…</p>
+  } @else if (query().trim() && results().length === 0) {
+    <p class="hint">No stocks match "{{ query().trim() }}".</p>
+  }
+
+  @if (results().length > 0) {
+    <ul class="results">
+      @for (s of results(); track s.symbol) {
+        <li>
+          <span class="sym">{{ s.symbol }}</span>
+          <span class="nm">{{ s.name }}</span>
+          <span class="px">{{ s.price !== null ? (s.price | number: '1.2-2') : '—' }}</span>
+          <button
+            type="button"
+            class="primary"
+            [disabled]="isWatched(s.symbol) || adding() !== null"
+            (click)="add(s)"
+          >
+            {{ isWatched(s.symbol) ? 'Added' : adding() === s.symbol ? 'Adding…' : 'Add' }}
+          </button>
+        </li>
+      }
+    </ul>
+  }
+</section>
+
+@if (error()) {
+  <p class="error">{{ error() }}</p>
+}
+@if (message()) {
+  <p class="success">{{ message() }}</p>
+}
+
+<section class="card">
+  <div class="header">
+    <h2>My watchlist ({{ watchlist().length }})</h2>
+    <button type="button" (click)="loadWatchlist()">Refresh</button>
+  </div>
+
+  @if (watchlistLoading()) {
+    <p class="hint">Loading…</p>
+  } @else if (watchlist().length === 0) {
+    <p class="hint">Your watchlist is empty. Search above to add stocks.</p>
+  } @else {
+    <table>
+      <thead>
+        <tr>
+          <th>Symbol</th>
+          <th>Name</th>
+          <th class="num">Price</th>
+          <th class="num">Quantity</th>
+          <th class="num">Change %</th>
+          <th>Added</th>
+          <th></th>
+        </tr>
+      </thead>
+      <tbody>
+        @for (w of watchlist(); track w.id) {
+          <tr>
+            <td>{{ w.symbol }}</td>
+            <td>{{ w.name }}</td>
+            <td class="num">{{ w.price !== null ? (w.price | number: '1.2-2') : '—' }}</td>
+            <td class="num">{{ w.quantity ?? '—' }}</td>
+            <td class="num">{{ w.changePercent ?? '—' }}</td>
+            <td>{{ w.createdAt | date: 'dd MMM yyyy' }}</td>
+            <td class="row-actions">
+              <button type="button" class="danger" (click)="remove(w)">Remove</button>
+            </td>
+          </tr>
+        }
+      </tbody>
+    </table>
+  }
+</section>
